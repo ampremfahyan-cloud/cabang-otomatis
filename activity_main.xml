@@ -26,8 +26,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Putaran 1: daftar aplikasi (satu per baris). Jeda khusus per app: com.adv3=15"
+            android:text="Putaran 1: aplikasi yang dibuka (urut). Jeda khusus per app: tulis =15 di belakang nama package"
             android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPick1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pilih aplikasi dari daftar" />
 
         <EditText
             android:id="@+id/etPackages"
@@ -43,6 +49,12 @@
             android:layout_marginTop="12dp"
             android:text="Putaran 2: urutan aplikasi (kosong = sama dengan putaran 1)"
             android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPick2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pilih urutan putaran 2" />
 
         <EditText
             android:id="@+id/etPackages2"
