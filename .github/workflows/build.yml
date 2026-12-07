@@ -1,0 +1,40 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Susun folder project
+        run: |
+          mkdir -p app/src/main/java/com/cabangotomatis
+          mkdir -p app/src/main/res/xml app/src/main/res/values app/src/main/res/layout
+          mv app-build.gradle app/build.gradle
+          mv AndroidManifest.xml app/src/main/
+          mv accessibility_config.xml app/src/main/res/xml/
+          mv strings.xml app/src/main/res/values/
+          mv activity_main.xml app/src/main/res/layout/
+          mv MainActivity.java AutoService.java app/src/main/java/com/cabangotomatis/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CabangOtomatis-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
